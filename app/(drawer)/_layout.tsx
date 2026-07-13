@@ -10,7 +10,7 @@ import { Share } from "react-native";
 import { useEffect, useState } from "react";
 import { getAuth } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-
+import {router} from "expo-router";
 import { db } from "../FirebaseConfig";
 
 
@@ -19,14 +19,11 @@ export default function DrawerLayout() {
 
   const [isAdmin, setIsAdmin] = useState(false);
 
-
-
   useEffect(()=>{
 
     async function verificarUsuario(){
 
       const user = getAuth().currentUser;
-
 
       if(user){
 
@@ -36,14 +33,11 @@ export default function DrawerLayout() {
           user.uid
         );
 
-
         const usuarioSnap = await getDoc(usuarioRef);
-
 
         if(usuarioSnap.exists()){
 
           const dados = usuarioSnap.data();
-
 
           setIsAdmin(
             dados.tipo === "admin"
@@ -120,7 +114,7 @@ export default function DrawerLayout() {
 
             onPress={()=>{
 
-              props.navigation.navigate("(tabs)");
+             router.replace("/(drawer)/(tabs)");
 
             }}
 
