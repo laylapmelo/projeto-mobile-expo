@@ -3,7 +3,7 @@ import { StatusBar } from "expo-status-bar";
 
 export default function RootLayout() {
   return (
-    <>
+    < >
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -21,13 +21,13 @@ export default function RootLayout() {
           }}
         />
         <Stack.Screen
-          name="(tabs)"
+          name="(drawer)"
           options={{
             headerShown: false,
           }}
         />
 
-        <Stack.Screen name="not-found" />
+        <Stack.Screen name="+not-found" />
       </Stack>
     </>
   );

@@ -3,42 +3,11 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type Props = {
     label: string;
-    theme?: "primary" | "green" | "red" ;
     onPress?: () => void;
 };
 
-export default function Button({label, theme, onPress}: Props){
-    if(theme=== "primary"){
-        return(
-            <View style = {[styles.buttonContainer, {borderWidth: 4, borderColor: "#35389e", borderRadius: 18},]}>
-               <Pressable style = {[styles.button,]}
-               onPress={onPress}>
-                <FontAwesome name="picture-o" size={18} color="#25292e" style={styles.buttonIcon}/>               
-                <Text style={[styles.buttonLabel, {color:"#25292e"}]}>{label}</Text>
-                </Pressable> 
-            </View>
-        )
-    }
-    else if(theme=== "green"){
-        return(
-            <View style = {[styles.smallButtonContainer,]}>
-               <Pressable style = {[styles.button, {backgroundColor:"#77ec75"}]}
-               onPress={onPress}>              
-                <Text style={[styles.buttonLabel, {color:"#25292e"}]}>{label}</Text>
-                </Pressable> 
-            </View>
-        )
-    }
-    else if(theme=== "red"){
-        return(
-            <View style = {[styles.smallButtonContainer,]}>
-               <Pressable style = {[styles.button, {backgroundColor:"#f74d4d"}]}
-               onPress={onPress}>              
-                <Text style={[styles.buttonLabel, {color:"#25292e"}]}>{label}</Text>
-                </Pressable> 
-            </View>
-        )
-    };
+export default function Button({label, onPress}: Props){
+    
     return(
         <View style = {styles.buttonContainer}>
             <Pressable style = {[styles.button,]} onPress={onPress}>
@@ -50,7 +19,7 @@ export default function Button({label, theme, onPress}: Props){
 
 const styles = StyleSheet.create({
     buttonContainer:{
-        width:320,
+        width:290,
         height:68,
         marginHorizontal: 20,
         alignItems: "center",
@@ -72,10 +41,20 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         flexDirection: "row",
-        backgroundColor: "#cbe4ef",
+        backgroundColor: "#00d9ff",
+        borderWidth: 2,
+        borderColor: "#009AC2",
+        shadowColor: "#000",
+        shadowOffset: {
+            width: 5,
+            height: 8,
+        },
+        shadowOpacity: 0.8,
+        shadowRadius: 8,
+        elevation: 12,
     },
     buttonLabel:{
-        color: "#393232",
+        color: "#FFFFFF",
         fontSize: 16,
         
     },

@@ -2,7 +2,7 @@ import Button from "@/Components/Button";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs, router } from "expo-router";
 import { getAuth, signOut } from "firebase/auth";
-import { View } from "react-native";
+import { View, Image } from "react-native";
 
 export default function TabsLayout() {
   const auth = getAuth();
@@ -14,83 +14,42 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: "#a1a6ed",
+        headerShown: false,
+        headerTitle: () => (
+          <Image
+            source={require("../../../assets/images/logo.jpg")}
+            style={{
+              width: 45,
+              height: 45,
+              borderRadius: 25,
+            }}
+          />
+        ),
 
         headerStyle: {
-          backgroundColor: "#214067",
+          backgroundColor: "#004add",
         },
-
-        headerShadowVisible: false,
 
         headerTintColor: "#fff",
 
+        headerShadowVisible: false,
+
         tabBarStyle: {
-          backgroundColor: "#214067",
+          backgroundColor: "#004add",
         },
 
-        headerRight: () => (
-          <View style={{ marginRight: 10 }}>
-            <Button label="Sair" theme="red" onPress={() => signOut(auth)} />
-          </View>
-        ),
       }}
     >
+
       <Tabs.Screen
         name="index"
         options={{
-          headerTitle: "Página inicial",
-
-          tabBarIcon: ({ focused, color }) => (
-            <Ionicons
-              name={focused ? "home-sharp" : "home-outline"}
-              color={color}
-              size={24}
-            />
-          ),
-
-          headerLeft: () => <></>,
-        }}
-      />
-
-      <Tabs.Screen
-        name="local-to-do"
-        options={{
-          headerTitle: "Tarefas Local",
-
-          tabBarIcon: ({ focused, color }) => (
-            <Ionicons
-              name={focused ? "checkmark-circle" : "checkmark-circle-outline"}
-              color={color}
-              size={24}
-            />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="cloud-to-do"
-        options={{
-          headerTitle: "Tarefas na Nuvem",
-
-          tabBarIcon: ({ focused, color }) => (
-            <Ionicons
-              name={focused ? "cloud-sharp" : "cloud-outline"}
-              color={color}
-              size={24}
-            />
-          ),
-        }}
-      />
-
-      <Tabs.Screen
-        name="about"
-        options={{
-          headerTitle: "Sobre",
-
           tabBarIcon: ({ focused, color }) => (
             <Ionicons
               name={
-                focused ? "information-circle" : "information-circle-outline"
+                focused
+                  ? "home-sharp"
+                  : "home-outline"
               }
               color={color}
               size={24}
@@ -98,6 +57,62 @@ export default function TabsLayout() {
           ),
         }}
       />
+
+
+      <Tabs.Screen
+        name="about"
+        options={{
+          tabBarIcon: ({ focused, color }) => (
+            <Ionicons
+              name={
+                focused
+                  ? "people"
+                  : "people-outline"
+              }
+              color={color}
+              size={24}
+            />
+          ),
+        }}
+      />
+
+
+      <Tabs.Screen
+        name="Agendamento"
+        options={{
+          tabBarIcon: ({ focused, color }) => (
+            <Ionicons
+              name={
+                focused
+                  ? "cart"
+                  : "cart-outline"
+              }
+              color={color}
+              size={24}
+            />
+          ),
+        }}
+      />
+
+
+      <Tabs.Screen
+        name="feedback"
+        options={{
+          tabBarIcon: ({ focused, color }) => (
+            <Ionicons
+              name={
+                focused
+                  ? "information-circle"
+                  : "information-circle-outline"
+              }
+              color={color}
+              size={24}
+            />
+          ),
+        }}
+      />
+
+
     </Tabs>
   );
 }
